@@ -1,0 +1,22 @@
+version: '3.9'
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - API_TOKEN=
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: backend/ev-grid-dashboard/Dockerfile
+    environment:
+      - VITE_API_BASE=http://localhost:5000
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+    restart: unless-stopped 
